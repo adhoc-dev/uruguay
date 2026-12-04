@@ -15,6 +15,8 @@ class TestFinalConsumerLimitTour(AccountTestInvoicingHttpCommon, TestPosCfeError
             {
                 "name": "Expensive product",
                 "list_price": round(limit * 2),
+                # Owned by the company, so its price is in pesos and the POS does not convert it
+                "company_id": self.company_uy.id,
                 "available_in_pos": True,
                 "taxes_id": [(6, 0, self.tax_22.ids)],
             }
