@@ -10,6 +10,9 @@ registry.category("web_tour.tours").add("l10n_uy_edi_pos_ux_final_consumer_limit
             Chrome.startPoS(),
             Dialog.confirm("Open Register"),
             ProductScreen.addOrderline("Expensive product", "1"),
+            // In Uruguay the POS always invoices, so the sale needs a customer: the limit applies to an unidentified one
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Unidentified customer"),
             ProductScreen.clickPayButton(),
             PaymentScreen.clickPaymentMethod("Cash"),
             PaymentScreen.clickValidate(),

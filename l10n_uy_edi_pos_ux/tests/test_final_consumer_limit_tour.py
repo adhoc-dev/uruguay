@@ -21,6 +21,8 @@ class TestFinalConsumerLimitTour(AccountTestInvoicingHttpCommon, TestPosCfeError
                 "taxes_id": [(6, 0, self.tax_22.ids)],
             }
         )
+        # No ID number nor address: the data DGI asks for above the limit is missing
+        self.env["res.partner"].create({"name": "Unidentified customer"})
         config.open_ui()
         self.start_tour(f"/pos/ui/{config.id}", "l10n_uy_edi_pos_ux_final_consumer_limit", login=self.env.user.login)
         self.assertFalse(config.current_session_id.order_ids.filtered(lambda o: o.state != "draft"))
