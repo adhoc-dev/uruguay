@@ -4,7 +4,7 @@ import { patch } from "@web/core/utils/patch";
 
 patch(TicketScreen.prototype, {
     l10nUyShowCfeColumn() {
-        return this.pos.company.country_id?.code === "UY";
+        return Boolean(this.pos.config.l10n_uy_edi_is_electronic);
     },
 
     l10nUyGetCfeState(order) {

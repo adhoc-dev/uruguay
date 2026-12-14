@@ -1,7 +1,9 @@
+import io
 from random import randint
 
 from odoo import fields
 from odoo.addons.l10n_uy_edi.tests.common import TestUyEdi
+from odoo.tools.pdf import PdfFileWriter
 
 
 class TestPosCfeErrorCommon(TestUyEdi):
@@ -101,6 +103,14 @@ class TestPosCfeErrorCommon(TestUyEdi):
         }
         self.env["pos.order"].sync_from_ui([order])
         return self.env["pos.order"].search([("uuid", "=", uuid)])
+
+    def _uruware_pdf(self):
+        """A valid one page PDF, as the documents module reads every attached PDF."""
+        writer = PdfFileWriter()
+        writer.addBlankPage(10, 10)
+        stream = io.BytesIO()
+        writer.write(stream)
+        return stream.getvalue()
 
     def _pdf_attachments(self, invoice):
         return self.env["ir.attachment"].search(

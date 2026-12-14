@@ -1,5 +1,12 @@
+import logging
+from urllib.parse import urlencode
+
 from odoo import models
 from odoo.addons.point_of_sale.models.account_move import AccountMove as PosAccountMove
+
+_logger = logging.getLogger(__name__)
+
+PORTAL_UCFE_TIMEOUT = 10
 
 if not getattr(PosAccountMove.button_draft, "_l10n_uy_edi_pos_ux", False):
     _pos_button_draft = PosAccountMove.button_draft
@@ -7,7 +14,8 @@ if not getattr(PosAccountMove.button_draft, "_l10n_uy_edi_pos_ux", False):
     def button_draft(self):
         """The POS refuses to reset an invoice of an open session. An invoice whose CFE failed is fixed from the
         backend, so it can go back to draft anyway: only that guard is skipped, the rest of the chain runs."""
-        if self and self == self._l10n_uy_edi_pos_cfe_error():
+        # The class is shared by every database of the server: where this module is not installed, nothing changes
+        if self and hasattr(self, "_l10n_uy_edi_pos_cfe_error") and self == self._l10n_uy_edi_pos_cfe_error():
             return super(PosAccountMove, self).button_draft()
         return _pos_button_draft(self)
 
@@ -36,6 +44,33 @@ class AccountMove(models.Model):
         self.ensure_one()
         invoice = self.sudo()
         return invoice._l10n_uy_edi_pos_is_einvoice() and invoice.l10n_uy_edi_cfe_state not in ("received", "accepted")
+
+    def _l10n_uy_edi_pos_portal_legal_pdf(self):
+        """Legal PDF that the portal shows for a POS e-invoice, asked to Uruware if the invoice does not have it yet.
+        Empty when the CFE was not validated or Uruware did not return it: the portal never renders an Odoo PDF."""
+        self.ensure_one()
+        invoice = self.sudo()
+        if invoice._l10n_uy_edi_pos_without_cfe():
+            return self.env["ir.attachment"]
+        try:
+            with self.env.cr.savepoint():
+                # The customer is waiting for the page: do not hold it for the 30 seconds of a backend call
+                invoice.with_context(l10n_uy_edi_pos_ucfe_timeout=PORTAL_UCFE_TIMEOUT)._l10n_uy_edi_pos_get_legal_pdf()
+        except Exception as error:
+            # Whatever Uruware answers, the customer sees the page with the error, never a traceback
+            _logger.info("Could not get the PDF of invoice %s from Uruware: %s", invoice.id, error)
+            invoice.invalidate_recordset(["invoice_pdf_report_id", "invoice_pdf_report_file"])
+        return invoice.invoice_pdf_report_id
+
+    def _l10n_uy_edi_pos_legal_pdf_viewer_url(self):
+        self.ensure_one()
+        file_url = self.get_portal_url(report_type="pdf")
+        return f"/web/static/lib/pdfjs/web/viewer.html?{urlencode({'file': file_url})}#pagemode=none"
+
+    def _l10n_uy_edi_pos_has_legal_pdf(self):
+        self.ensure_one()
+        invoice = self.sudo()
+        return not invoice._l10n_uy_edi_pos_without_cfe() and bool(invoice.invoice_pdf_report_id)
 
     def button_draft(self):
         if self.env.context.get("l10n_uy_edi_pos_sale"):
@@ -118,7 +153,7 @@ class AccountMove(models.Model):
             return res
         # An invoice fixed in the backend lost its reconciliation when it went back to draft: posted again, it gets
         # the payments the POS registered.
-        for move in res.sudo().filtered(lambda m: m.country_code == "UY" and m.pos_order_ids):
+        for move in res.sudo().filtered(lambda m: m.pos_order_ids and m._l10n_uy_edi_pos_is_einvoice()):
             payment_moves = move.pos_order_ids.payment_ids.account_move_id
             receivable = move.line_ids.filtered(lambda line: line.account_type == "asset_receivable")
             if payment_moves and not any(receivable.mapped("reconciled")):

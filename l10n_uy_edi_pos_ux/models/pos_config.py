@@ -74,3 +74,15 @@ class PosConfig(models.Model):
                 "payment_method_ids": [(6, 0, payment_method.ids)],
             }
         )
+
+    l10n_uy_edi_is_electronic = fields.Boolean(
+        string="Electronic invoicing in Uruguay", compute="_compute_l10n_uy_edi_is_electronic"
+    )
+
+    @api.depends("company_id", "invoice_journal_id.l10n_uy_edi_type")
+    def _compute_l10n_uy_edi_is_electronic(self):
+        """Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo."""
+        for config in self:
+            config.l10n_uy_edi_is_electronic = (
+                config.company_id.country_code == "UY" and config.invoice_journal_id.l10n_uy_edi_type == "electronic"
+            )
