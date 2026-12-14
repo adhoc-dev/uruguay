@@ -6,8 +6,9 @@ import { patch } from "@web/core/utils/patch";
 import { CfeErrorDialog } from "./cfe_error_dialog";
 
 patch(OrderPaymentValidation.prototype, {
-    l10nUyIsUruguayan() {
-        return this.pos.company.country_id?.code === "UY";
+    l10nUyIsElectronic() {
+        // Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo
+        return Boolean(this.pos.config.l10n_uy_edi_is_electronic);
     },
 
     l10nUyIsIdentified(partner) {
@@ -23,7 +24,6 @@ patch(OrderPaymentValidation.prototype, {
         // Backport of the final consumer limit of Odoo 20 (l10n_uy_edi_pos): remove it when migrating this module
         const config = this.pos.config;
         if (
-            this.l10nUyIsUruguayan() &&
             config.l10n_uy_final_consumer_limit &&
             this.order.priceIncl > config.l10n_uy_final_consumer_limit &&
             !this.l10nUyIsIdentified(this.order.getPartner())
@@ -61,10 +61,5 @@ patch(OrderPaymentValidation.prototype, {
             });
         }
         return result;
-    },
-
-    l10nUyIsElectronic() {
-        // Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo
-        return Boolean(this.pos.config.l10n_uy_edi_is_electronic);
     },
 });
