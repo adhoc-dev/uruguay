@@ -77,6 +77,17 @@ msgid "Error"
 msgstr "Error"
 
 #. module: l10n_uy_edi_pos_ux
+#: model:ir.model.fields,field_description:l10n_uy_edi_pos_ux.field_pos_config__l10n_uy_edi_is_electronic
+msgid "Electronic invoicing in Uruguay"
+msgstr "Facturación electrónica de Uruguay"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-python
+#: code:addons/l10n_uy_edi_pos_ux/models/l10n_uy_edi_document.py:0
+msgid "Error getting the PDF file: %s"
+msgstr "Error obteniendo el archivo PDF: %s"
+
+#. module: l10n_uy_edi_pos_ux
 #: model:ir.model.fields,field_description:l10n_uy_edi_pos_ux.field_pos_config__l10n_uy_final_consumer_limit
 msgid "Final consumer limit"
 msgstr "Tope de consumidor final"
@@ -189,7 +200,7 @@ msgstr ""
 #. module: l10n_uy_edi_pos_ux
 #: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
 msgid "The tax receipt was not issued"
-msgstr "El comprobante fiscal no se emitió"
+msgstr "No se emitió el comprobante fiscal"
 
 #. module: l10n_uy_edi_pos_ux
 #. odoo-javascript
@@ -209,6 +220,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_error
 msgid "Uruguay E-Invoice Error"
 msgstr "Error de factura electrónica de Uruguay"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-python
+#: code:addons/l10n_uy_edi_pos_ux/models/l10n_uy_edi_document.py:0
+msgid "Uruware did not return a PDF"
+msgstr "Uruware no devolvió un PDF"
+
+#. module: l10n_uy_edi_pos_ux
+#: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
+msgid "View the tax receipt"
+msgstr "Ver el comprobante fiscal"
 
 #. module: l10n_uy_edi_pos_ux
 #. odoo-javascript
