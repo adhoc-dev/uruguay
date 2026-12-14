@@ -38,7 +38,7 @@ class TestPosCfeError(TestPosCfeErrorCommon):
 
         # Printing a validated CFE asks Uruware, as with real credentials
         self.company_uy.write({"l10n_uy_edi_ucfe_env": "testing", "l10n_uy_edi_ucfe_password": "password_xxx"})
-        pdf = {"file_content": base64.b64encode(b"%PDF-1.4 Uruware")}
+        pdf = {"file_content": base64.b64encode(self._uruware_pdf())}
         with patch(GET_PDF, autospec=True, return_value=pdf) as get_pdf:
             first = invoice.l10n_uy_edi_pos_download_invoice()
             second = invoice.l10n_uy_edi_pos_download_invoice()

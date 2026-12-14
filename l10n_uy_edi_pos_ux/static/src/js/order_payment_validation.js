@@ -42,7 +42,7 @@ patch(OrderPaymentValidation.prototype, {
 
     shouldDownloadInvoice() {
         // The PDF of Uruware is asked only when the cashier prints the invoice
-        if (this.l10nUyIsUruguayan()) {
+        if (this.l10nUyIsElectronic()) {
             return false;
         }
         return super.shouldDownloadInvoice(...arguments);
@@ -50,7 +50,7 @@ patch(OrderPaymentValidation.prototype, {
 
     async finalizeValidation() {
         const result = await super.finalizeValidation(...arguments);
-        if (this.l10nUyIsUruguayan() && this.order.l10n_uy_edi_error) {
+        if (this.l10nUyIsElectronic() && this.order.l10n_uy_edi_error) {
             this.pos.dialog.add(CfeErrorDialog, {
                 title: _t("Sale registered, but its tax receipt was not issued"),
                 message: _t(
@@ -61,5 +61,10 @@ patch(OrderPaymentValidation.prototype, {
             });
         }
         return result;
+    },
+
+    l10nUyIsElectronic() {
+        // Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo
+        return Boolean(this.pos.config.l10n_uy_edi_is_electronic);
     },
 });
