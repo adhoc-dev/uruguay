@@ -83,3 +83,15 @@ class TestPosCfeError(TestPosCfeErrorCommon):
         invoice.action_post()
         self.assertEqual(invoice.l10n_uy_edi_cfe_state, "accepted")
         self.assertIn(invoice.payment_state, ("paid", "in_payment"), "The POS payment is reconciled again")
+
+    def test_pos_with_manual_journal_works_as_odoo(self):
+        """Only a POS that invoices with an electronic journal changes."""
+        electronic = self._create_config()
+        self.assertTrue(electronic.l10n_uy_edi_is_electronic)
+        self.assertGreater(electronic.l10n_uy_final_consumer_limit, 0)
+
+        manual_journal = self.company_data["default_journal_sale"].copy({"name": "Manual UY", "code": "MANUY"})
+        manual_journal.l10n_uy_edi_type = "manual"
+        manual = self._create_config(invoice_journal_id=manual_journal.id)
+        self.assertFalse(manual.l10n_uy_edi_is_electronic)
+        self.assertFalse(manual.l10n_uy_final_consumer_limit, "No final consumer limit")

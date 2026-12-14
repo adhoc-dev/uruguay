@@ -16,14 +16,25 @@ class PosConfig(models.Model):
         currency_field="currency_id",
     )
 
-    @api.depends("company_id")
+    l10n_uy_edi_is_electronic = fields.Boolean(
+        string="Electronic invoicing in Uruguay", compute="_compute_l10n_uy_edi_is_electronic"
+    )
+
+    @api.depends("company_id", "invoice_journal_id.l10n_uy_edi_type")
+    def _compute_l10n_uy_edi_is_electronic(self):
+        """Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo."""
+        for config in self:
+            config.l10n_uy_edi_is_electronic = (
+                config.company_id.country_code == "UY" and config.invoice_journal_id.l10n_uy_edi_type == "electronic"
+            )
+
+    @api.depends("l10n_uy_edi_is_electronic")
     def _compute_l10n_uy_final_consumer_limit(self):
         edi_document = self.env["l10n_uy_edi.document"]
         today = fields.Date.context_today(self)
         for config in self:
-            company = config.company_id
-            config.l10n_uy_final_consumer_limit = (
-                company.country_code == "UY" and edi_document._get_minimum_legal_amount(company, today)
+            config.l10n_uy_final_consumer_limit = config.l10n_uy_edi_is_electronic and (
+                edi_document._get_minimum_legal_amount(config.company_id, today)
             )
 
     @api.model
@@ -74,15 +85,3 @@ class PosConfig(models.Model):
                 "payment_method_ids": [(6, 0, payment_method.ids)],
             }
         )
-
-    l10n_uy_edi_is_electronic = fields.Boolean(
-        string="Electronic invoicing in Uruguay", compute="_compute_l10n_uy_edi_is_electronic"
-    )
-
-    @api.depends("company_id", "invoice_journal_id.l10n_uy_edi_type")
-    def _compute_l10n_uy_edi_is_electronic(self):
-        """Only a POS that invoices with an electronic journal of Uruguay changes; the rest works as in Odoo."""
-        for config in self:
-            config.l10n_uy_edi_is_electronic = (
-                config.company_id.country_code == "UY" and config.invoice_journal_id.l10n_uy_edi_type == "electronic"
-            )
