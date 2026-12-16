@@ -53,7 +53,8 @@ class TestPosCfeReceipt(TestPosCfeErrorCommon):
             "https://www.efactura.dgi.gub.uy/consultaQRPrueba/cfe?215521750017,101,A,1234,1330.00,14/12/2026,"
             "8gQA6W5kc8rB%2bXKpW%2fIsB0jUNIPJfSHGQqvBylchEPw%3d",
         )
-        self.assertEqual(receipt["verify_url"], "https://www.ucfe.com.uy/consultacfe")
+        self.assertEqual(receipt["verify_url"], "https://www.ucfe.com.uy/consultacfe/?rut=215521750017")
+        self.assertEqual(receipt["dgi_resolution"], "3465/2017")
         self.assertEqual(
             [(subtotal["kind"], subtotal["rate"], subtotal["amount"]) for subtotal in receipt["subtotals"]],
             [("taxed", 10, 100), ("taxed", 22, 1000), ("vat", 10, 10), ("vat", 22, 220)],
