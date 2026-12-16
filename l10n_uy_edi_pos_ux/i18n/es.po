@@ -450,3 +450,9 @@ msgstr "Datos del CFE para el ticket"
 #: model:ir.model.fields,help:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_cfe_receipt
 msgid "Data of the signed CFE, so the POS prints it as its receipt without asking Uruware for the PDF."
 msgstr "Datos del CFE firmado, para que el punto de venta lo imprima como ticket sin pedirle el PDF a Uruware."
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Res. DGI"
+msgstr "Res. DGI"
