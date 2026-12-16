@@ -248,3 +248,205 @@ msgstr "Advertencia"
 #: model:ir.model.fields,help:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_error
 msgid "error details for CFEs in the 'error' state."
 msgstr "detalle del error de los CFE en estado «error»."
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "-Disc."
+msgstr "-Dto."
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "ADDENDA"
+msgstr "ADENDA"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Address:"
+msgstr "Dirección:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "BUYER RUC"
+msgstr "RUC COMPRADOR"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "CAE"
+msgstr "CAE"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "City:"
+msgstr "Ciudad:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Currency:"
+msgstr "Moneda:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "DGI"
+msgstr "DGI"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Date:"
+msgstr "Fecha:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Due date:"
+msgstr "Vto.:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "End"
+msgstr "Fin"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Expiry date:"
+msgstr "Fecha de vencimiento:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Exports and similar"
+msgstr "Exportación y asimiladas"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "FINAL CONSUMER"
+msgstr "CONSUMO FINAL"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Name:"
+msgstr "Nombre:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Payment: Cash"
+msgstr "Pago: Contado"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Payment: Credit"
+msgstr "Pago: Crédito"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "RUC"
+msgstr "RUC"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Reference:"
+msgstr "Referencia:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Security code:"
+msgstr "Código de Seguridad:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Start"
+msgstr "Inicio"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "TEST PRINTED REPRESENTATION, NOT VALID"
+msgstr "REPRESENTACIÓN IMPRESA DE PRUEBA, SIN VALOR"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "TOTAL"
+msgstr "TOTAL"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Taxed subtotal"
+msgstr "Subtotal grav."
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Taxed subtotal, other rate"
+msgstr "Subtotal grav. otra tasa"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "The receipt can be verified at:"
+msgstr "Puede verificar comprobante en:"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "Untaxed subtotal"
+msgstr "Subtotal no grv."
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "VAT"
+msgstr "Iva"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "VAT up to date"
+msgstr "IVA al día"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-javascript
+#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
+msgid "VAT, other rate"
+msgstr "Iva otra tasa"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-python
+#: code:addons/l10n_uy_edi_pos_ux/models/pos_order.py:0
+msgid "Other"
+msgstr "Otro"
+
+#. module: l10n_uy_edi_pos_ux
+#. odoo-python
+#: code:addons/l10n_uy_edi_pos_ux/models/pos_order.py:0
+msgid "Passport"
+msgstr "Pasaporte"
+
+#. module: l10n_uy_edi_pos_ux
+#: model:ir.model.fields,field_description:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_cfe_receipt
+msgid "CFE receipt data"
+msgstr "Datos del CFE para el ticket"
+
+#. module: l10n_uy_edi_pos_ux
+#: model:ir.model.fields,help:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_cfe_receipt
+msgid "Data of the signed CFE, so the POS prints it as its receipt without asking Uruware for the PDF."
+msgstr "Datos del CFE firmado, para que el punto de venta lo imprima como ticket sin pedirle el PDF a Uruware."
