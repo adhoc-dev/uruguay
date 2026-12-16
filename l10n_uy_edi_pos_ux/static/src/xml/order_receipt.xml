@@ -94,6 +94,7 @@
                 <div class="text-center pt-3">
                     <img t-att-src="l10nUyCfeQrCode" class="pos-receipt-qrcode"/>
                     <div class="pt-2">Security code: <t t-out="cfe.security_code"/></div>
+                    <div>Res. DGI <t t-out="cfe.dgi_resolution"/></div>
                     <div>The receipt can be verified at:</div>
                     <div t-out="cfe.verify_url"/>
                     <div>VAT up to date</div>
