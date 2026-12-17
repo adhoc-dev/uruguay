@@ -73,6 +73,8 @@ class TestPosCfeReceipt(TestPosCfeErrorCommon):
             receipt["receptor"],
             {
                 "is_ruc": True,
+                "country": "UY",
+                "doc_type": "RUC",
                 "doc": "218435730016",
                 "name": "UY Customer",
                 "address": "Other street 456",
