@@ -13,8 +13,6 @@ DGI_QR_URL = {
 }
 # Where the printed CFE says it can be verified, as Uruware prints it: e-Ticket and e-Invoice families
 VERIFY_URL = {"ticket": "https://www.ucfe.com.uy/consultacfe/?rut=%s", "invoice": "www.dgi.gub.uy"}
-# Resolution of DGI printed on every CFE
-DGI_RESOLUTION = "3465/2017"
 INVOICE_TYPES = {"111", "112", "113"}
 # Receiver document types of DGI that are printed by their code
 RECEPTOR_DOC_CODES = {"2": "RUC", "3": "CI", "6": "DNI", "7": "NIFE"}
@@ -159,7 +157,6 @@ class PosOrder(models.Model):
             "security_code": digest[:6],
             "qr_url": qr_url,
             "verify_url": VERIFY_URL["invoice"] if doc_code in INVOICE_TYPES else VERIFY_URL["ticket"] % ruc,
-            "dgi_resolution": DGI_RESOLUTION,
             "cae": {
                 "number": _text(cae, "CAE_ID"),
                 "start": serie + _text(cae, "DNro"),
