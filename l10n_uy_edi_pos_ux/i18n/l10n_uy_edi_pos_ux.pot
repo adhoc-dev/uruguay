@@ -430,9 +430,3 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_uy_edi_pos_ux.field_pos_order__l10n_uy_edi_cfe_receipt
 msgid "Data of the signed CFE, so the POS prints it as its receipt without asking Uruware for the PDF."
 msgstr ""
-
-#. module: l10n_uy_edi_pos_ux
-#. odoo-javascript
-#: code:addons/l10n_uy_edi_pos_ux/static/src/xml/order_receipt.xml:0
-msgid "Res. DGI"
-msgstr ""
