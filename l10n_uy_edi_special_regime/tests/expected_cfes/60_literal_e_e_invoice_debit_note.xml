@@ -11,6 +11,7 @@
       <Emisor>
         <RUCEmisor>215521750017</RUCEmisor>
         <RznSoc>(UY) Uruguay Company (Unit Tests)</RznSoc>
+        <Telefono>+1 555 123 8069</Telefono>
         <CdgDGISucur>1</CdgDGISucur>
         <DomFiscal>Calle Falsa 254</DomFiscal>
         <Ciudad>Montevideo</Ciudad>
