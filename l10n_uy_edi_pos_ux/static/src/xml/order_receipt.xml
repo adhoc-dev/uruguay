@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
     <t t-name="l10n_uy_edi_pos_ux.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
-        <xpath expr="//div[hasclass('pos-receipt')]" position="replace">
+        <!-- With a CFE, order_receipt.scss hides the standard receipt except before-footer, where other modules
+             print (e.g. the coupons of pos_loyalty): it goes after the legal content -->
+        <xpath expr="//div[hasclass('pos-receipt')]" position="attributes">
+            <attribute name="t-att-class">{'l10n-uy-cfe-receipt': l10nUyCfe}</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('pos-receipt')]/*[1]" position="before">
             <t t-set="cfe" t-value="l10nUyCfe"/>
-            <div t-if="cfe" class="pos-receipt l10n-uy-cfe-receipt p-2" style="position: relative;">
+            <div t-if="cfe" class="l10n-uy-cfe" style="position: relative;">
                 <div t-if="cfe.testing" class="text-center fw-bolder"
                      style="position: absolute; top: 70px; left: 8%; right: 8%; z-index: 1; padding: 6px; color: #d00; border: 3px solid #d00; border-radius: 6px; background: rgba(255, 255, 255, 0.85); transform: rotate(-12deg); text-wrap: balance; -webkit-print-color-adjust: exact; print-color-adjust: exact;">TEST PRINTED REPRESENTATION, NOT VALID</div>
                 <img t-if="order.config.receiptLogoUrl" t-att-src="order.config.receiptLogoUrl" alt="Logo" class="pos-receipt-logo"/>
@@ -116,7 +121,6 @@
                     <div class="border border-dark text-center mt-2">Expiry date: <t t-out="cfe.cae.expiry"/></div>
                 </div>
             </div>
-            <t t-else="">$0</t>
         </xpath>
     </t>
 </templates>

@@ -1,0 +1,4 @@
+// The CFE replaces the standard receipt; before-footer stays, after the legal content
+.pos-receipt.l10n-uy-cfe-receipt > *:not(.l10n-uy-cfe):not(.before-footer) {
+    display: none !important;
+}
