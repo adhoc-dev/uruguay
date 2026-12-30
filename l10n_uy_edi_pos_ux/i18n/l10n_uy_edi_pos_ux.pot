@@ -158,6 +158,11 @@ msgid "The invoice cannot be printed"
 msgstr ""
 
 #. module: l10n_uy_edi_pos_ux
+#: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
+msgid "The PDF of the tax receipt is not available yet"
+msgstr ""
+
+#. module: l10n_uy_edi_pos_ux
 #. odoo-javascript
 #: code:addons/l10n_uy_edi_pos_ux/static/src/js/order_payment_validation.js:0
 msgid ""
@@ -172,6 +177,13 @@ msgid ""
 "The tax receipt (CFE) of this sale could not be issued because of an error, "
 "so there is no printable version yet. If you need it, leave us a comment "
 "below and we will send it to you."
+msgstr ""
+
+#. module: l10n_uy_edi_pos_ux
+#: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
+msgid ""
+"The tax receipt (CFE) of this sale was issued, but we could not get its PDF. "
+"Please try again in a few minutes."
 msgstr ""
 
 #. module: l10n_uy_edi_pos_ux

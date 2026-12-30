@@ -161,6 +161,11 @@ msgid "The invoice cannot be printed"
 msgstr "La factura no se puede imprimir"
 
 #. module: l10n_uy_edi_pos_ux
+#: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
+msgid "The PDF of the tax receipt is not available yet"
+msgstr "El PDF del comprobante fiscal todavía no está disponible"
+
+#. module: l10n_uy_edi_pos_ux
 #. odoo-javascript
 #: code:addons/l10n_uy_edi_pos_ux/static/src/js/order_payment_validation.js:0
 msgid ""
@@ -183,6 +188,15 @@ msgstr ""
 "El comprobante fiscal (CFE) de esta venta no se pudo emitir por un error, "
 "así que todavía no hay una versión imprimible. Si lo necesita, déjenos un "
 "comentario abajo y se lo enviaremos."
+
+#. module: l10n_uy_edi_pos_ux
+#: model_terms:ir.ui.view,arch_db:l10n_uy_edi_pos_ux.portal_invoice_page
+msgid ""
+"The tax receipt (CFE) of this sale was issued, but we could not get its PDF. "
+"Please try again in a few minutes."
+msgstr ""
+"El comprobante fiscal (CFE) de esta venta se emitió, pero no pudimos obtener "
+"su PDF. Vuelva a intentarlo en unos minutos."
 
 #. module: l10n_uy_edi_pos_ux
 #. odoo-python
