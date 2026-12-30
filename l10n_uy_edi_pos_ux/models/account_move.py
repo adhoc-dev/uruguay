@@ -67,6 +67,10 @@ class AccountMove(models.Model):
         file_url = self.get_portal_url(report_type="pdf")
         return f"/web/static/lib/pdfjs/web/viewer.html?{urlencode({'file': file_url})}#pagemode=none"
 
+    def _l10n_uy_ux_portal_legal_pdf_url(self):
+        # The portal page of a POS e-invoice has its own viewer, which also covers the CFE in error
+        return False if self._l10n_uy_edi_pos_is_einvoice() else super()._l10n_uy_ux_portal_legal_pdf_url()
+
     def _l10n_uy_edi_pos_has_legal_pdf(self):
         self.ensure_one()
         invoice = self.sudo()

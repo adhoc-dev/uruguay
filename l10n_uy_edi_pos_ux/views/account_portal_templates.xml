@@ -9,9 +9,10 @@
             <attribute name="t-att-src">'about:blank' if invoice._l10n_uy_edi_pos_is_einvoice() else invoice.get_portal_url(report_type='html')</attribute>
             <attribute name="t-att-srcdoc">'&lt;div id=&quot;wrapwrap&quot;&gt;&lt;main&gt;&lt;/main&gt;&lt;/div&gt;' if invoice._l10n_uy_edi_pos_is_einvoice() else None</attribute>
         </xpath>
-        <xpath expr="//div[hasclass('o_portal_html_view')]" position="attributes">
-            <attribute name="class"/>
-            <attribute name="t-attf-class">o_portal_html_view position-relative bg-white shadow overflow-hidden #{'d-none' if invoice._l10n_uy_edi_pos_is_einvoice() else ''}</attribute>
+        <!-- Keep the static class: other views, as the one of account_payment, find the block by it.
+             It replaces the t-att-style of l10n_uy_ux, so it keeps its condition -->
+        <xpath expr="//iframe[@id='invoice_html']/.." position="attributes">
+            <attribute name="t-att-style">'display: none' if l10n_uy_legal_pdf_url or invoice._l10n_uy_edi_pos_is_einvoice() else None</attribute>
         </xpath>
         <xpath expr="//iframe[@id='invoice_html']/.." position="after">
             <t t-if="invoice._l10n_uy_edi_pos_is_einvoice()">

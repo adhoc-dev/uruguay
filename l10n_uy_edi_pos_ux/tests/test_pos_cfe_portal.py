@@ -56,6 +56,10 @@ class TestPosCfePortal(AccountTestInvoicingHttpCommon, TestPosCfeErrorCommon):
 
             self.assertNotIn(NOT_ISSUED, page.text)
             self.assertNotIn(PDF_NOT_AVAILABLE, page.text)
+            self.assertEqual(
+                page.text.count("/pdfjs/web/viewer.html"), 1, "Only one viewer, not also the l10n_uy_ux one"
+            )
+            self.assertIn('class="o_portal_html_view ', page.text, "Other views find the block by its static class")
             self.assertIn(invoice._l10n_uy_edi_pos_legal_pdf_viewer_url().replace("&", "&amp;"), page.text)
             self.assertIn(invoice.get_portal_url(report_type="pdf").replace("&", "&amp;"), page.text)
             self.assertEqual(self.url_open(invoice._l10n_uy_edi_pos_legal_pdf_viewer_url()).status_code, 200)
