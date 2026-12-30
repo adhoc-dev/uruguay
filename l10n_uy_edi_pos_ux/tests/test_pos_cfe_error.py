@@ -95,3 +95,14 @@ class TestPosCfeError(TestPosCfeErrorCommon):
         manual = self._create_config(invoice_journal_id=manual_journal.id)
         self.assertFalse(manual.l10n_uy_edi_is_electronic)
         self.assertFalse(manual.l10n_uy_final_consumer_limit, "No final consumer limit")
+
+    def test_final_consumer_limit_in_the_pos_currency(self):
+        """The POS compares the limit with the total of the order, so both are in the currency of the POS."""
+        company_limit = self._create_config().l10n_uy_final_consumer_limit
+        currency = self.setup_other_currency("EUR", rates=[("2020-01-01", 0.02)])
+        journal = self.env["account.journal"].create(
+            {"name": "POS EUR", "type": "general", "code": "POSEU", "currency_id": currency.id}
+        )
+        config = self._create_config(journal_id=journal.id)
+        self.assertEqual(config.currency_id, currency)
+        self.assertAlmostEqual(config.l10n_uy_final_consumer_limit, company_limit * 0.02, places=2)

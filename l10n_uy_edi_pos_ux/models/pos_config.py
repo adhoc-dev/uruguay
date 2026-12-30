@@ -8,8 +8,8 @@ class PosConfig(models.Model):
 
     # Backport of the final consumer limit of Odoo 20 (l10n_uy_edi_pos): remove it when migrating this module.
     # In 20 the e-Ticket is issued from the POS order; here the e-Ticket and the e-Invoice are both invoices, and
-    # the limit is the one l10n_uy_edi checks on the invoice (total with taxes, in the company currency). It is always
-    # checked in Uruguay: 5000 UI converted with the rate of the indexed unit.
+    # the limit is the one l10n_uy_edi checks on the invoice (total with taxes), in the currency of the POS. It is
+    # always checked in Uruguay: 5000 UI converted with the rate of the indexed unit.
     l10n_uy_final_consumer_limit = fields.Monetary(
         string="Final consumer limit",
         compute="_compute_l10n_uy_final_consumer_limit",
@@ -28,13 +28,14 @@ class PosConfig(models.Model):
                 config.company_id.country_code == "UY" and config.invoice_journal_id.l10n_uy_edi_type == "electronic"
             )
 
-    @api.depends("l10n_uy_edi_is_electronic")
+    @api.depends("l10n_uy_edi_is_electronic", "currency_id")
     def _compute_l10n_uy_final_consumer_limit(self):
         edi_document = self.env["l10n_uy_edi.document"]
         today = fields.Date.context_today(self)
         for config in self:
-            config.l10n_uy_final_consumer_limit = config.l10n_uy_edi_is_electronic and (
-                edi_document._get_minimum_legal_amount(config.company_id, today)
+            company = config.company_id
+            config.l10n_uy_final_consumer_limit = config.l10n_uy_edi_is_electronic and company.currency_id._convert(
+                edi_document._get_minimum_legal_amount(company, today), config.currency_id, company, today
             )
 
     @api.model
