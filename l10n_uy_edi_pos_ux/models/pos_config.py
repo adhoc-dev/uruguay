@@ -9,7 +9,7 @@ class PosConfig(models.Model):
     # Backport of the final consumer limit of Odoo 20 (l10n_uy_edi_pos): remove it when migrating this module.
     # In 20 the e-Ticket is issued from the POS order; here the e-Ticket and the e-Invoice are both invoices, and
     # the limit is the one l10n_uy_edi checks on the invoice (total with taxes), in the currency of the POS. It is
-    # always checked in Uruguay: 5000 UI converted with the rate of the indexed unit.
+    # always checked in Uruguay: 50000 UI converted with the rate of the indexed unit.
     l10n_uy_final_consumer_limit = fields.Monetary(
         string="Final consumer limit",
         compute="_compute_l10n_uy_final_consumer_limit",

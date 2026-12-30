@@ -25,7 +25,7 @@ Functional description
 
 1. **CFE in error filter**: in the invoices and in the POS orders of the backend, to find the sales whose CFE was not issued.
 
-2. **Final consumer limit**: before paying, the POS asks for an identified customer (ID number, address, city, state and country) when the sale exceeds the amount DGI allows for an unidentified one: 5000 UI, taxes included. Without it, that sale is registered with its CFE in error. Backport of Odoo 20, to be removed when migrating the module.
+2. **Final consumer limit**: before paying, the POS asks for an identified customer (ID number, address, city, state and country) when the sale exceeds the amount DGI allows for an unidentified one: 50000 UI, taxes included. Without it, that sale is registered with its CFE in error. Backport of Odoo 20, to be removed when migrating the module.
 
 Configuration
 =============
